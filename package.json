@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-order-system",
+  "version": "1.0.0",
+  "description": "Full-stack restaurant ordering system: React frontend, Node/Express + Socket.IO backend, SQLite database",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "author": "Maharram Bayramov",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
