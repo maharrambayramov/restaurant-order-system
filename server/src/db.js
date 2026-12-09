@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { hashPassword } from './auth.js';
+import { SEED_MENU } from './seedMenu.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS categories (
@@ -62,34 +63,6 @@ CREATE TABLE IF NOT EXISTS order_events (
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_order_items_order ON order_items(order_id);
 `;
-
-const SEED_MENU = [
-  ['Starters', [
-    ['Qutab with greens', 'Thin griddled flatbread filled with fresh herbs, served with sumac and yogurt.', 450, '🫓', 8],
-    ['Lentil soup', 'Red lentil soup with lemon, mint butter and toasted bread.', 380, '🥣', 5],
-    ['Shepherd salad', 'Tomato, cucumber, onion and parsley with olive oil and pomegranate sauce.', 400, '🥗', 5],
-  ]],
-  ['Mains', [
-    ['Shah plov', 'Saffron rice baked in a crispy lavash crust with lamb, chestnuts and dried fruit.', 1400, '🍛', 20],
-    ['Grape-leaf dolma', 'Grape leaves stuffed with minced lamb and rice, garlic yogurt on the side.', 950, '🍃', 15],
-    ['Dushbara', 'Tiny lamb dumplings in a clear broth with dried mint and vinegar.', 700, '🥟', 12],
-  ]],
-  ['Grill', [
-    ['Lula kebab', 'Hand-minced lamb on a skewer, grilled over charcoal, with onion and sumac.', 1100, '🍢', 18],
-    ['Chicken kebab', 'Marinated chicken thigh skewers with grilled tomatoes and lavash.', 1050, '🍗', 18],
-    ['Grilled vegetables', 'Charcoal-grilled eggplant, pepper and tomato with fresh herbs.', 600, '🫑', 12],
-  ]],
-  ['Desserts', [
-    ['Pakhlava', 'Layered pastry with walnuts, saffron and honey syrup.', 350, '🍯', 3],
-    ['Shakarbura', 'Crescent pastry with sweet almond filling and hand-pinched pattern.', 300, '🥐', 3],
-    ['Ice cream', 'Two scoops: vanilla and pistachio.', 400, '🍨', 3],
-  ]],
-  ['Drinks', [
-    ['Black tea with thyme', 'Pot of Lankaran tea with fresh thyme, served with jam.', 250, '🫖', 4],
-    ['Ayran', 'Chilled salted yogurt drink.', 200, '🥛', 2],
-    ['Fresh lemonade', 'Lemon, mint and tarragon.', 350, '🍋', 4],
-  ]],
-];
 
 function seed(db, { adminPassword, kitchenPassword }) {
   const { n: categories } = db.prepare('SELECT COUNT(*) AS n FROM categories').get();

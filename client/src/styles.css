@@ -283,3 +283,15 @@ tr.unavailable td { opacity: 0.55; }
   .progress-icon { width: 46px; height: 46px; font-size: 1.3rem; }
   .progress::before, .progress::after { top: 21px; }
 }
+
+/* Demo mode badge (GitHub Pages build without backend) */
+.demo-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.65rem; border-radius: 999px;
+  background: #fff4d6; color: #7a5200; border: 1px solid #f0d58a;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.demo-reset {
+  border: 0; border-radius: 999px; padding: 0.1rem 0.5rem; cursor: pointer;
+  background: #7a5200; color: #fff; font-size: 0.7rem; font-weight: 600;
+}

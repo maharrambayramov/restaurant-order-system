@@ -1,3 +1,6 @@
+import { DEMO } from './demo.js';
+import { demoRequest } from './demoServer.js';
+
 const TOKEN_KEY = 'staffToken';
 
 export const tokenStore = {
@@ -9,6 +12,9 @@ export const tokenStore = {
 /** Small fetch wrapper: sends JSON, adds the staff token, throws readable errors. */
 export async function api(path, { method = 'GET', body } = {}) {
   const token = tokenStore.get();
+  // Demo build: answer from the in-browser copy of the API instead of the network.
+  if (DEMO) return demoRequest(path, { method, body, token });
+
   const response = await fetch(`/api${path}`, {
     method,
     headers: {

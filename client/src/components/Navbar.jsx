@@ -1,6 +1,8 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { DEMO } from '../lib/demo.js';
+import { resetDemoData } from '../lib/demoServer.js';
 
 export default function Navbar() {
   const { count } = useCart();
@@ -12,6 +14,18 @@ export default function Navbar() {
         <Link to="/" className="brand">
           <span aria-hidden="true">🍢</span> Saffron House
         </Link>
+        {DEMO && (
+          <span className="demo-badge" title="No backend: data is saved in this browser and shared between tabs.">
+            Demo mode
+            <button
+              type="button"
+              className="demo-reset"
+              onClick={() => { if (window.confirm('Reset demo menu and orders?')) { resetDemoData(); window.location.reload(); } }}
+            >
+              Reset
+            </button>
+          </span>
+        )}
         <nav className="nav-links">
           <NavLink to="/" end>Menu</NavLink>
           <NavLink to="/orders">My orders</NavLink>

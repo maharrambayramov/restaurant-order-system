@@ -4,6 +4,10 @@ A full-stack restaurant ordering app. Guests order from their table and **watch 
 
 The frontend and backend are separate apps: **React** (Vite) for the frontend, **Node.js + Express + Socket.IO** for the backend, and **SQLite** for the database.
 
+**Live demo:** [https://maharrambayramov.github.io/restaurant-order-system/](https://maharrambayramov.github.io/restaurant-order-system/)
+
+> The live demo runs in **demo mode**: there is no backend on GitHub Pages, so the app uses an in-browser copy of the API. Menu, cart, orders, kitchen display and admin panel all work, data is saved in your browser (`localStorage`), and "real-time" updates travel between open tabs. Open the kitchen panel in one tab and the menu in another to see live updates. Staff logins: `kitchen` / `kitchen123`, `admin` / `admin123`. Use the **Reset** button next to the "Demo mode" badge to start over.
+
 ![Menu](docs/screenshots/01-menu.png)
 
 ## Features
@@ -120,6 +124,23 @@ npm run build     # builds the React app into client/dist
 npm start         # Express serves the API and the built app on one port
 ```
 
+### Demo mode (no backend)
+
+```bash
+npm run dev:demo --prefix client     # demo mode on http://localhost:5173/restaurant-order-system/
+npm run build:demo --prefix client   # static build for GitHub Pages into client/dist
+```
+
+`client/.env.demo` sets `VITE_DEMO=true`. In that mode:
+
+- `client/src/lib/demoServer.js` answers the same `/api` routes in the browser, with the same validation, status rules, prices and stats as the server. The menu is seeded from `server/src/seedMenu.js`, the same data the real database starts with.
+- Socket.IO is replaced by `BroadcastChannel` (with a `storage` event fallback), so a status change in the kitchen tab shows up in the customer's tab.
+- The router switches to `HashRouter` (`#/kitchen`) because GitHub Pages has no server-side routing, and Vite's `base` becomes `/restaurant-order-system/`.
+
+The normal `npm run dev` / `npm run build` still use the real API, and the demo code is left out of that bundle.
+
+The live demo is the `gh-pages` branch, made from `npm run build:demo`.
+
 ### Tests
 
 ```bash
@@ -151,11 +172,12 @@ restaurant-order-system/
 │       ├── pages/          Menu, Cart, Order tracking, My orders, Login, Kitchen, Admin
 │       ├── components/     Navbar, ProtectedRoute, StatusBadge
 │       ├── context/        Cart and Auth state
-│       └── lib/            API helper, Socket.IO hook, formatting
+│       └── lib/            API helper, Socket.IO hook, formatting, demo mode (demoServer.js)
 ├── server/                 Express + Socket.IO API
 │   ├── src/
 │   │   ├── server.js       Routes, Socket.IO rooms, static hosting
-│   │   ├── db.js           Schema, seed data, transactions
+│   │   ├── db.js           Schema, seeding, transactions
+│   │   ├── seedMenu.js     Starting menu (also used by the demo build)
 │   │   ├── auth.js         Password hashing, JWT, role middleware
 │   │   └── services/       Orders, menu and statistics logic
 │   └── test/               API + real-time integration tests
